@@ -1,0 +1,31 @@
+{
+  "name": "koishi-plugin-random-file",
+  "description": "关键词触发，随机上传一个图片/文件到群文件或私聊（OneBot / LLOneBot）",
+  "version": "1.0.0",
+  "main": "lib/index.js",
+  "types": "index.d.ts",
+  "files": [
+    "lib",
+    "index.d.ts",
+    "README.md"
+  ],
+  "license": "MIT",
+  "keywords": [
+    "koishi",
+    "plugin",
+    "onebot",
+    "llonebot",
+    "file",
+    "image",
+    "keyword",
+    "random"
+  ],
+  "koishi": {
+    "description": {
+      "zh": "关键词触发，随机上传图片/文件到群文件或私聊，图库支持本地目录或网址清单"
+    }
+  },
+  "peerDependencies": {
+    "koishi": "^4.17.11"
+  }
+}
