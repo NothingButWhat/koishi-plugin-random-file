@@ -96,7 +96,7 @@ groups:
 - **关键词**：消息内容命中某分组 `keywords` 中的任意一个（按 `matchMode` 判断）即触发；多个分组命中时只触发**第一个**分组。
 - **指令**：若给分组配置了 `command`，则 `/命令名` 也可触发（如 `/eat`）。
 
-## 注意事项（重要）
+## 注意事项
 
 1. **协议支持**：本插件通过 OneBot 的 `upload_group_file` / `upload_private_file` 接口上传文件。
 2. **只对 OneBot 生效**：插件面向 OneBot 适配器。
