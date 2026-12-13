@@ -16,7 +16,7 @@ export interface GroupConfig {
   recursive: boolean
   /** 本地目录的文件扩展名过滤，留空表示全部文件 */
   extensions: string[]
-  /** 上传到群文件的子文件夹（仅群聊生效） */
+  /** 上传到群文件的子文件夹名称（仅群聊生效；支持多级路径；找不到时发到根目录） */
   folder: string
 }
 

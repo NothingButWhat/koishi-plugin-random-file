@@ -34,7 +34,7 @@
 | `source` | string | 是 | 图库地址：本地目录路径，或 `http(s)://` 清单网址 |
 | `recursive` | boolean | 否 | 本地目录是否递归子目录，默认 `true` |
 | `extensions` | string[] | 否 | 本地目录扩展名过滤，默认 `['.jpg','.jpeg','.png','.gif','.webp','.bmp']`；留空 = 全部文件 |
-| `folder` | string | 否 | 上传到群文件的子文件夹（仅群聊生效），留空 = 根目录 |
+| `folder` | string | 否 | 上传到群文件的子文件夹名称（仅群聊生效，支持 `/` 分隔的多级路径），留空或找不到 = 根目录 |
 
 ### 全局配置
 
@@ -109,6 +109,7 @@ groups:
 3. **远程文件**：网址清单里的文件会先下载到系统临时目录、上传后再自动删除，不留残留。
 4. **去重范围**：去重按「群/频道 + 用户 + 分组」维度记录，`dedupMinutes` 内不会给同一用户重复发同一个文件。
 5. **相对路径**：本地目录建议用绝对路径，避免因启动目录不同而找不到文件。
+6. **子文件夹**：`folder` 填的是文件夹**名称**（可用 `/` 分隔多级路径）。插件会通过 `get_group_root_files` / `get_group_files_by_folder` 接口查出该名称对应的目录 ID 再上传；**若文件夹不存在（或接口不支持）则自动回退到根目录，不报错**。
 
 ## 示例配置
 
@@ -127,6 +128,7 @@ plugins:
         source: D:\images\foods
         recursive: true
         extensions: [.jpg, .jpeg, .png, .gif, .webp, .bmp]
+        folder: 壁纸
       - name: 涩图
         keywords: [来点涩图]
         source: https://example.com/manifest.txt
